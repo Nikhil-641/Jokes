@@ -16,13 +16,15 @@ interface Story {
   moral?: string;
 }
 
-if (!process.env.NEXT_PUBLIC_GEMINI_API_KEY) {
-  throw new Error('NEXT_PUBLIC_GEMINI_API_KEY is not set');
-}
-
-const genAI = new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_API_KEY);
+const getGenAI = () => {
+  if (!process.env.NEXT_PUBLIC_GEMINI_API_KEY) {
+    throw new Error('NEXT_PUBLIC_GEMINI_API_KEY is not set');
+  }
+  return new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_API_KEY);
+};
 
 export const getJoke = async (): Promise<Joke[]> => {
+  const genAI = getGenAI();
   const model = genAI.getGenerativeModel({ model: 'gemini-3-flash-preview' });
 
   const prompt = `You are **CreativeJoker**, an AI designed to craft fresh, imaginative jokes on demand.  
@@ -92,6 +94,7 @@ Now—go wild and give me five entirely unique jokes!
 };
 
 export const getStory = async (): Promise<Story[]> => {
+  const genAI = getGenAI();
   const model = genAI.getGenerativeModel({ model: 'gemini-3-flash-preview' });
 
   const prompt = `You are **StoryWeaver**, an AI designed to craft engaging and meaningful stories on demand.

@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { getJoke, getStory } from '@/lib/gemini';
 
+export const dynamic = 'force-dynamic';
+
 interface Joke {
   style: string;
   theme: string;
